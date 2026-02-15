@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+body {
+  margin: 0;
+  overscroll-behavior: none;
+  background-color: #041c0b;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+canvas {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  z-index: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Ensure Playroom UI is ALWAYS on top and touchable */
+#playroom-ui,
+.playroom-ui,
+[id^="playroom"] {
+  z-index: 9999 !important;
+  pointer-events: none !important;
+  position: fixed !important;
+  inset: 0;
+}
+
+#playroom-ui *,
+.playroom-ui * {
+  pointer-events: auto !important;
+}
+
+/* PlayroomKit/Joystick Styles - Visual Polish only, no pointer-event locks */
+.playroom-joystick-button,
+.joystick-button,
+button[data-playroom] {
+  width: 140px !important;
+  height: 140px !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, 0.2) !important;
+  border: 6px solid rgba(255, 255, 255, 0.4) !important;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.4) !important;
+  backdrop-filter: blur(12px) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 16px !important;
+  color: white !important;
+  text-transform: uppercase !important;
+  font-weight: 900 !important;
+  cursor: pointer !important;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+.playroom-joystick-button:active,
+.joystick-button:active {
+  transform: scale(0.85) !important;
+  background: rgba(255, 255, 255, 0.5) !important;
+  border-color: rgba(255, 255, 255, 0.8) !important;
+}
